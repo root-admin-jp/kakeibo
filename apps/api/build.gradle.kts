@@ -21,6 +21,14 @@ dependencyManagement {
         mavenBom("tools.jackson:jackson-bom:3.3.0")
         mavenBom("com.fasterxml.jackson:jackson-bom:2.23.0")
     }
+    dependencies {
+        // 例外 (決定S): SNYK-JAVA-COMMONSCODEC-22391319 (commons-codec 1.22.1, HIGH,
+        // Null Byte 中和不備) への対応。経路はテスト専用の Testcontainers 2.0.5
+        // (Boot 4.2.0 の BOM で更新) > commons-compress 1.28.0 > commons-codec 1.22.1 で、
+        // 本番ランタイムには含まれない。修正版 1.23.0 に上書きする。
+        // Boot / Testcontainers の管理版が 1.23.0 以上になったらこの上書きは外すこと。
+        dependency("commons-codec:commons-codec:1.23.0")
+    }
 }
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
