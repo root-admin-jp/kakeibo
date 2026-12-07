@@ -31,6 +31,7 @@
 | Q | Snyk braces 勧告の扱い | SNYK-JS-BRACES-19963945（braces 3.0.3、CVE-2026-93687）は、修正版が存在せず上流の修正 PR も未マージのため、`apps/web/.snyk` で期限付き（2027-02-08 まで）ignore して受容する | 2026-11-10に本人が決定。braces はビルド／開発時の glob 展開（nitropack > globby > micromatch）でのみ使われ、パターンは自前設定由来でユーザー入力が届かず、本番のリクエスト処理経路にもないため実害リスクは低いと判断。修正版が公開されたら ignore を外し、通常の依存更新で解消する |
 | R | CORS 許可オリジン | API の CORS 許可オリジン（パターン）を環境変数 `CORS_ALLOWED_ORIGIN_PATTERNS`（カンマ区切り）で設定可能にする。既定値は従来どおり `http://localhost:*` と `http://127.0.0.1:*` のみ | 2026-11-18、自宅PC＋Tailscale 経由（方式A）でスマホから開くと、Web の API 宛先（NUXT_PUBLIC_API_BASE）に加えて API 側 CORS が localhost のみ許可のため接続できないことが実機で判明し、本人が修正を承認。許可先はデプロイ側で必要なオリジンだけを追加する（ワイルドカード全面許可にはしない） |
 | S | Snyk commons-codec 勧告の扱い | SNYK-JAVA-COMMONSCODEC-22391319（commons-codec 1.22.1、HIGH）への対応として、`apps/api/build.gradle.kts` の dependencyManagement で commons-codec を修正版 1.23.0 に上書きする | 2026-11-30に本人が承認。経路はテスト専用の Testcontainers 2.0.5（Spring Boot 4.2.0 の BOM で更新）→ commons-compress 1.28.0 → commons-codec 1.22.1 で、本番ランタイムには含まれない。Boot / Testcontainers の管理版が 1.23.0 以上になったら上書きを外す |
+| T | Snyk undici / tar 勧告の扱い | Web の Snyk 勧告（undici 8.14.0、tar 7.5.24）への対応として、`apps/web/package.json` の overrides で undici を修正版 `^8.14.1`、tar を修正版を含む `^8.0.0`（メジャー更新）に上書きする | 2026-12-07に本人が指示。undici は nuxt 経由、tar は nitropack > @vercel/nft > @mapbox/node-pre-gyp 経由（ビルド系）。上流（nuxt / nitropack 側）の依存が修正版以上になったら overrides を外す。API 側の jjwt-impl 0.13.0（HIGH、直接依存・本番）は修正版がないため当面受容し、Snyk（API）は赤のまま残る |
 
 ## 設計への反映（A3 + B3 の組み合わせ）
 
