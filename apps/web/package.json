@@ -24,7 +24,7 @@
   },
   "devDependencies": {
     "@nuxt/test-utils": "^4.5.0",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.66.0",
     "@vue/test-utils": "^2.6.0",
     "happy-dom": "^21.0.4",
     "typescript": "^7.0.2",
