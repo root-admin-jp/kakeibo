@@ -11,7 +11,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@simplewebauthn/browser": "^14.0.0",
+    "@simplewebauthn/browser": "^14.2.0",
     "bootstrap": "^5.3.9",
     "nuxt": "^4.7.1",
     "vue": "^3.5.47",
