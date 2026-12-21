@@ -19,7 +19,7 @@ repositories { mavenCentral() }
 dependencyManagement {
     imports {
         mavenBom("tools.jackson:jackson-bom:3.3.0")
-        mavenBom("com.fasterxml.jackson:jackson-bom:2.23.0")
+        mavenBom("com.fasterxml.jackson:jackson-bom:2.23.1")
     }
     dependencies {
         // 例外 (決定S): SNYK-JAVA-COMMONSCODEC-22391319 (commons-codec 1.22.1, HIGH,
